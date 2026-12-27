@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas de la calculadora</title>
+<style>
+  body { margin: 2rem auto; padding: 0 1rem; max-width: 38rem; font: 1rem/1.6 system-ui; color: #242137; background: #fffaf5 }
+  li { padding: .25rem; border-bottom: 1px solid #ddd5ce; font-family: monospace }
+  .bien { color: #086249 }
+  .fallo { color: #a61e33 }
+</style>
+<h1>Pruebas del motor</h1>
+<p id="estado" role="status">Esperando el motor. Activa JavaScript para ejecutar las pruebas.</p>
+<ol id="casos"></ol>
+<script src="motor.js"></script>
+<script>
+  // null indica que el motor debe rechazar la expresión.
+  const pruebas = [
+    ['8+7', '15'], ['2-5', '-3'], ['6*4', '24'], ['9/4', '2.25'],
+    ['-7+2', '-5'], ['+4', '4'], ['3*-2', '-6'], ['0.1+0.2', '0.3'],
+    ['1/3', '0.333333333333'], ['2+3*4', '14'], ['8/4*2', '4'],
+    ['10%', '0.1'], ['200+10%', '220'], ['200-10%', '180'], ['200*10%', '20'],
+    ['8/0', null], ['1..2', null], ['4+', null], ['abc', null], ['', null]
+  ];
+  const estado = document.getElementById('estado');
+  const lista = document.getElementById('casos');
+  let aciertos = 0;
+  if (typeof calcular !== 'function') {
+    estado.textContent = 'No se encontró calcular(). Verifica que motor.js esté junto a esta página.';
+  } else {
+    for (const [entrada, esperado] of pruebas) {
+      let obtenido, correcto;
+      try {
+        obtenido = calcular(entrada);
+        correcto = esperado !== null && obtenido === esperado;
+      } catch (error) {
+        obtenido = String(error);
+        correcto = esperado === null && error instanceof Error;
+      }
+      if (correcto) aciertos++;
+      const fila = document.createElement('li');
+      fila.className = correcto ? 'bien' : 'fallo';
+      fila.textContent = (correcto ? '✓ ' : '✗ ') + (entrada || '(vacío)') + ' → ' + obtenido;
+      if (!correcto) fila.textContent += ' · Se esperaba ' + (esperado ?? 'un error');
+      lista.append(fila);
+    }
+    estado.textContent = aciertos + ' de ' + pruebas.length + ' pruebas correctas.';
+    estado.className = aciertos === pruebas.length ? 'bien' : 'fallo';
+  }
+</script>
+</html>

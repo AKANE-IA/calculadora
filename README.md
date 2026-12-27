@@ -6,9 +6,9 @@ Una calculadora de bolsillo con estética retro, diseñada para escritorio y mó
 
 ## Cómo empezar
 
-- **Abrir en línea:** [AKANE · Calculadora](https://akane-ia.github.io/calculadora/) (dirección prevista de GitHub Pages, pendiente de publicación).
+- **Abrir en línea:** [AKANE · Calculadora](https://akane-ia.github.io/calculadora/).
 - **Descargar:** [ZIP del proyecto](https://github.com/AKANE-IA/calculadora/archive/refs/heads/main.zip).
-- **Versiones:** [GitHub Releases](https://github.com/AKANE-IA/calculadora/releases) (las versiones estarán disponibles cuando se publiquen).
+- **Versiones:** [GitHub Releases](https://github.com/AKANE-IA/calculadora/releases).
 
 Para usarla sin conexión, extrae el ZIP y abre `index.html` en tu navegador. Mantén `motor.js` en la misma carpeta.
 

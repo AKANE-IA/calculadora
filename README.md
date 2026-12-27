@@ -1,51 +1,51 @@
-# AKANE · Calculadora neko
+# AKANE · Neko Calculator
 
-Una calculadora de bolsillo con estética retro, diseñada para escritorio y móvil. Realiza operaciones cotidianas desde el navegador, sin instalar programas ni paquetes adicionales.
+A retro-inspired pocket calculator for desktop and mobile. Perform everyday calculations in your browser without installing any software or additional packages.
 
-![Captura real de la calculadora AKANE, con pantalla verde, teclado numérico y botones de colores](docs/calculadora.png)
+![Screenshot of the AKANE calculator, showing its green display, number pad, and colorful buttons](docs/calculadora.png)
 
-## Cómo empezar
+## Getting started
 
-- **Abrir en línea:** [AKANE · Calculadora](https://akane-ia.github.io/calculadora/).
-- **Descargar:** [ZIP del proyecto](https://github.com/AKANE-IA/calculadora/archive/refs/heads/main.zip).
-- **Versiones:** [GitHub Releases](https://github.com/AKANE-IA/calculadora/releases).
+- **Try it online:** [AKANE Calculator](https://akane-ia.github.io/calculadora/).
+- **Download:** [Project ZIP](https://github.com/AKANE-IA/calculadora/archive/refs/heads/main.zip).
+- **Releases:** [GitHub Releases](https://github.com/AKANE-IA/calculadora/releases).
 
-Para usarla sin conexión, extrae el ZIP y abre `index.html` en tu navegador. Mantén `motor.js` en la misma carpeta.
+To use the calculator offline, extract the ZIP and open `index.html` in your browser. Keep `motor.js` in the same folder. The current calculator interface uses Spanish labels.
 
-## Qué puedes hacer
+## Features
 
-- Sumar, restar, multiplicar y dividir respetando la precedencia de las operaciones.
-- Calcular porcentajes, introducir números negativos y usar decimales con coma o punto.
-- Usar el teclado del dispositivo o los botones de la calculadora.
-- Consultar las últimas 30 operaciones desde **Historial** y tocar un resultado para reutilizarlo.
+- Addition, subtraction, multiplication, and division, following the standard order of operations.
+- Percentages, negative numbers, and decimals using either a comma or a period.
+- Input via your device's keyboard or the on-screen buttons.
+- History of the last 30 calculations. Open **Historial** (History) and select a result to use it again.
 
-| Teclado | Acción |
+| Keyboard | Action |
 | --- | --- |
-| Enter | Calcular |
-| Retroceso | Borrar el último carácter |
-| Esc o Supr | Limpiar la pantalla |
-| `.` o `,` | Separador decimal |
-| `+`, `-`, `*`, `/`, `%` | Operaciones |
+| Enter | Calculate |
+| Backspace | Delete the last character |
+| Esc or Delete | Clear the display |
+| `.` or `,` | Decimal separator |
+| `+`, `-`, `*`, `/`, `%` | Operations |
 
-El botón **±** cambia el signo del último número.
+The **±** button changes the sign of the last number.
 
-### Ejemplos
+### Examples
 
-| Operación | Resultado |
+| Expression | Result |
 | --- | ---: |
 | 2 + 3 × 4 | 14 |
 | 200 − 10 % | 180 |
 | 200 × 10 % | 20 |
 | 0.1 + 0.2 | 0.3 |
 
-## Privacidad y precisión
+## Privacy and precision
 
-La aplicación es estática: el cálculo se ejecuta en tu navegador, sin servicios externos necesarios. No envía las operaciones a un servidor. El historial vive durante la sesión de la página y se borra al recargar o pulsar **Borrar historial**.
+This is a static application. Calculations run entirely in your browser and require no external services. It does not send expressions or results to a server. History is kept in memory for the current page session and is cleared when you reload the page or select **Borrar historial** (Clear history).
 
-El motor utiliza números de JavaScript y muestra hasta 12 cifras significativas. Los resultados pueden incluir redondeos.
+The calculation engine uses JavaScript numbers and displays up to 12 significant digits. Results may be rounded.
 
-## Pruebas
+## Tests
 
-Abre `pruebas.html` en el navegador con `motor.js` en la misma carpeta. Las 20 pruebas comprueban operaciones, signos, precedencia, porcentajes, decimales y entradas inválidas.
+Open `pruebas.html` in your browser with `motor.js` in the same folder. The 20 tests cover arithmetic operations, signs, precedence, percentages, decimal numbers, and invalid input.
 
-Para comprobar el flujo completo de la interfaz, calcula 2 + 2, multiplica el resultado por 3 y recupera el primer resultado desde **Historial**.
+To check the interface, calculate 2 + 2, multiply the result by 3, and retrieve the first result from **Historial** (History).

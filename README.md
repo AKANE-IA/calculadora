@@ -49,3 +49,9 @@ The calculation engine uses JavaScript numbers and displays up to 12 significant
 Open `pruebas.html` in your browser with `motor.js` in the same folder. The 20 tests cover arithmetic operations, signs, precedence, percentages, decimal numbers, and invalid input.
 
 To check the interface, calculate 2 + 2, multiply the result by 3, and retrieve the first result from **Historial** (History).
+
+## License and credits
+
+Released under the [MIT License](LICENSE).
+
+Built by **AKANE & Miquiliztli**.

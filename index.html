@@ -4,40 +4,60 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AKANE · Calculadora</title>
 <style>
+:root{color-scheme:light;
+--pagina:#eee9e0;--punto:#c4b9ac80;--texto:#343841;--cuerpo:#fffaf0;--contorno:#44454b;--canto:#d7cfbf;--canto-borde:#45444a;--sombra:#47382633;
+--boton:#fffefa;--borde:#555355;--boton-sombra:#cec8bd;--boton-base:#474549;--op:#bcdad5;--op-sombra:#88afa9;--ac:#ffd4c4;--ac-sombra:#db9985;
+--igual:#ed6857;--igual-sombra:#b5473f;--igual-texto:#291e22;--lcd-borde:#363b40;--lcd:#c6d7ad;--lcd-texto:#253e34;--lcd-linea:#63835712;--lcd-sombra:#40542a40;
+--mejilla:#ea9272;--flor:#e0564f;--pie:#77726c;--rayas:#aaa499;--foco:#247288;--velo:#27263066}
+:root[data-tema=oscuro]{color-scheme:dark;
+--pagina:#17181b;--punto:#4a4c5480;--texto:#ece8df;--cuerpo:#24262b;--contorno:#565962;--canto:#15161a;--canto-borde:#4a4d55;--sombra:#00000080;
+--boton:#34373e;--borde:#62656e;--boton-sombra:#1b1d21;--boton-base:#555861;--op:#2f504c;--op-sombra:#1a322f;--ac:#6b3d33;--ac-sombra:#42241d;
+--igual:#ed6857;--igual-sombra:#9c3d36;--igual-texto:#291e22;--lcd-borde:#0d0f11;--lcd:#1f2d26;--lcd-texto:#b9d9a5;--lcd-linea:#a5cf8f12;--lcd-sombra:#00000080;
+--mejilla:#ea9272;--flor:#f0786f;--pie:#a29c93;--rayas:#6a665f;--foco:#7cc4d6;--velo:#000000a0}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;color:#343841;background:radial-gradient(#c4b9ac80 1px,transparent 1px) 0 0/18px 18px,#eee9e0;font:16px system-ui}
-main,dialog{width:min(390px,95vw);padding:clamp(16px,5vw,26px);border:2px solid #44454b;border-radius:34px;background:#fffaf0;box-shadow:0 7px #d7cfbf,0 9px #45444a,0 22px 36px #47382633}
+body{margin:0;min-height:100svh;display:grid;place-items:center;color:var(--texto);background:radial-gradient(var(--punto) 1px,transparent 1px) 0 0/18px 18px,var(--pagina);font:16px system-ui}
+main,dialog{width:min(390px,95vw);padding:clamp(16px,5vw,26px);border:2px solid var(--contorno);border-radius:34px;background:var(--cuerpo);box-shadow:0 7px var(--canto),0 9px var(--canto-borde),0 22px 36px var(--sombra)}
 main{margin:18px auto 28px}
 header,footer{display:flex;align-items:center;justify-content:space-between}
+header div{display:flex;gap:8px}
 strong{font-size:19px;letter-spacing:4px}
-strong:before{content:"✿";color:#e0564f;font-size:24px;margin-right:6px}
-button{touch-action:manipulation;font:600 23px system-ui;color:inherit;border:1.5px solid #555355;border-radius:16px;cursor:pointer;background:#fffefa;box-shadow:0 4px #cec8bd,0 5px #474549}
-button:active{transform:translateY(4px);box-shadow:0 1px #474549}
-button:focus-visible{outline:3px solid #247288;outline-offset:3px}
+strong:before{content:"✿";color:var(--flor);font-size:24px;margin-right:6px}
+button{touch-action:manipulation;font:600 23px system-ui;color:inherit;border:1.5px solid var(--borde);border-radius:16px;cursor:pointer;background:var(--boton);box-shadow:0 4px var(--boton-sombra),0 5px var(--boton-base)}
+button:active{transform:translateY(4px);box-shadow:0 1px var(--boton-base)}
+button:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
 @media(hover:hover){button:hover{filter:brightness(.95)}}
 header button,dialog button{font-size:14px;border-radius:20px;padding:6px 12px;box-shadow:none}
-section{position:relative;margin:18px 0 22px;padding:12px 14px 9px;border:6px solid #363b40;border-radius:18px;color:#253e34;background:repeating-linear-gradient(#63835712 0 1px,transparent 1px 3px),#c6d7ad;box-shadow:inset 0 4px 6px #40542a40}
+header button{white-space:nowrap}
+section{position:relative;margin:18px 0 22px;padding:12px 14px 9px;border:6px solid var(--lcd-borde);border-radius:18px;color:var(--lcd-texto);background:repeating-linear-gradient(var(--lcd-linea) 0 1px,transparent 1px 3px),var(--lcd);box-shadow:inset 0 4px 6px var(--lcd-sombra)}
+.ojos{fill:var(--lcd)}
+.mejillas{fill:var(--mejilla)}
 svg{position:absolute;top:10px;left:12px;width:42px;fill:currentColor}
 small,output{display:block;text-align:right;font-family:monospace;white-space:nowrap;overflow:auto;scrollbar-width:none}
 small{margin-left:50px;height:30px;font-size:16px}
 output{line-height:1.25;font-weight:bold;font-size:46px;min-height:58px;align-content:center}
 nav{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(44px,8svh,66px);gap:13px 10px}
-.op{background:#bcdad5;box-shadow:0 4px #88afa9,0 5px #474549}
-.ac{background:#ffd4c4;box-shadow:0 4px #db9985,0 5px #474549}
-.eq{background:#ed6857;color:#291e22;box-shadow:0 4px #b5473f,0 5px #474549}
-footer{font:bold 11px monospace;letter-spacing:2px;margin-top:23px;color:#77726c}
-footer:after{content:"";width:70px;height:12px;background:repeating-linear-gradient(115deg,transparent 0 5px,#aaa499 5px 8px)}
+.op{background:var(--op);box-shadow:0 4px var(--op-sombra),0 5px var(--boton-base)}
+.ac{background:var(--ac);box-shadow:0 4px var(--ac-sombra),0 5px var(--boton-base)}
+.eq{background:var(--igual);color:var(--igual-texto);box-shadow:0 4px var(--igual-sombra),0 5px var(--boton-base)}
+footer{font:bold 11px monospace;letter-spacing:2px;margin-top:23px;color:var(--pie)}
+footer:after{content:"";width:70px;height:12px;background:repeating-linear-gradient(115deg,transparent 0 5px,var(--rayas) 5px 8px)}
 dialog{color:inherit;max-height:80svh}
-dialog::backdrop{background:#27263066}
+dialog::backdrop{background:var(--velo)}
 #lista button{display:block;text-align:right;width:100%;overflow-wrap:anywhere;margin:9px 0;border-radius:10px}
 </style>
+<script>
+const raiz = document.documentElement;
+try{
+  if(localStorage.getItem('akane-tema')==='oscuro') raiz.dataset.tema='oscuro';
+}catch{}
+</script>
 <main>
-<header><strong>AKANE</strong><button id="hist">↺ Historial</button></header>
+<header><strong>AKANE</strong><div><button id="tema"></button><button id="hist">↺ Historial</button></div></header>
 <section aria-label="Pantalla">
 <svg viewBox="0 0 24 16" aria-hidden="true" shape-rendering="crispEdges">
 <path d="M2 14V5H4V1H6V3H8V5H14V3H16V1H18V5H20V14H17V16H5V14Z"/>
-<path fill="#c6d7ad" d="M6 8h2v2H6zm8 0h2v2h-2zm-4 3h2v1h-2z"/>
-<path fill="#ea9272" d="M4 11h3v1H4zm11 0h3v1h-3z"/>
+<path class="ojos" d="M6 8h2v2H6zm8 0h2v2h-2zm-4 3h2v1h-2z"/>
+<path class="mejillas" d="M4 11h3v1H4zm11 0h3v1h-3z"/>
 </svg>
 <small id="prev"></small><output id="valor">0</output>
 </section>
@@ -142,5 +162,18 @@ buscar('hist').onclick=()=>{
 };
 buscar('cerrar').onclick=()=>modal.close();
 buscar('limpiar').onclick=()=>{historial=[];buscar('hist').click()};
+function pintarTema(){
+  const oscuro=raiz.dataset.tema==='oscuro', etiqueta=oscuro?'Usar tema claro':'Usar tema oscuro';
+  buscar('tema').textContent=oscuro?'☀\uFE0E':'☾\uFE0E';
+  buscar('tema').setAttribute('aria-label',etiqueta);
+  buscar('tema').title=etiqueta;
+}
+buscar('tema').onclick=()=>{
+  const tema=raiz.dataset.tema==='oscuro'?'claro':'oscuro';
+  raiz.dataset.tema=tema;
+  try{localStorage.setItem('akane-tema',tema)}catch{}
+  pintarTema();
+};
+pintarTema();
 </script>
 </html>

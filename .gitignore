@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-build/
+venv/
+desktop/.inno/
+desktop/build/
+desktop/dist/
+*.spec
+*.exe
+*.ico

@@ -16,7 +16,7 @@ To use the web calculator offline, extract the ZIP and open `index.html` in your
 
 ### Windows desktop
 
-**New in v1.1.0:** AKANE is now a native Windows app. Designed for 64-bit Windows 10 or 11 (tested on Windows 11); you do not need to install Python. When v1.1.0 is published, choose one of these files from [GitHub Releases](https://github.com/AKANE-IA/calculadora/releases):
+**New in v1.1.0:** AKANE is now a native Windows app. Designed for 64-bit Windows 10 or 11 (tested on Windows 11); you do not need to install Python. Choose one of these files from [GitHub Releases](https://github.com/AKANE-IA/calculadora/releases):
 
 - **Installer:** `AKANE-Calculadora-Setup-1.1.0.exe` installs the calculator for your user only, without administrator rights, in `%LOCALAPPDATA%\Programs\AKANE Calculadora`. It adds a Start menu shortcut.
 - **Portable:** extract `AKANE-Calculadora-windows.zip` and open `AKANE-Calculadora.exe`.
@@ -107,6 +107,8 @@ The **±** button changes the sign of the last number.
 | 0.1 + 0.2 | 0.3 |
 
 ## Privacy and precision
+
+Read the [Privacy Policy](https://akane-ia.github.io/calculadora/privacy.html) for the web, Windows desktop and Microsoft Store versions.
 
 Calculations run entirely in your browser or on your PC and require no external services. Neither version sends expressions or results to a server, and the desktop version makes no network connections. History is kept in memory only. It is cleared when you reload the page, close the desktop window, or select **Borrar historial** (Clear history).
 
